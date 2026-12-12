@@ -17,6 +17,7 @@ alias n="nvim"
 alias ll="ls -la"
 alias hr="herdr"
 alias ld="lazydocker"
+alias lg="lazygit"
 
 # pnpm
 set -gx PNPM_HOME '/home/oasis/.local/share/pnpm'
