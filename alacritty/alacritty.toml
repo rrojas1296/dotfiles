@@ -8,6 +8,6 @@ size = 12
 [window]
 padding = { x = 14, y = 14 }
 dimensions = { columns = 180, lines = 40 }
-opacity = 1
+opacity = 0.96
 blur = true
 

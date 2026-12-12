@@ -2,26 +2,26 @@
 
 rofi_cmd="rofi -dmenu -theme ~/.config/rofi/powermenu.rasi"
 
-option1="󰗽   Logout"
-option2="󰜉   Shutdown"
-option3="󰤄   Suspend"
-option4="󰑓   Reboot"
+option1="󰗽  Logout"
+option2="󰜉  Shutdown"
+option3="󰤄  Suspend"
+option4="󰑓  Reboot"
 
 options="$option1\n$option2\n$option3\n$option4"
 
 chosen=$(printf "%b\n" "$options" | $rofi_cmd)
 
 case "$chosen" in
-  "󰗽   Logout")
+  "󰗽  Logout")
     hyprctl dispatch 'hl.dsp.exit()' 
     ;;
-  "󰜉   Shutdown")
+  "󰜉  Shutdown")
     systemctl poweroff
     ;;
-  "󰤄   Suspend")
+  "󰤄  Suspend")
     systemctl suspend
     ;;
-  "󰑓   Reboot")
+  "󰑓  Reboot")
     systemctl reboot
     ;;
 esac

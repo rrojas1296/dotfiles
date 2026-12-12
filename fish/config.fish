@@ -1,15 +1,17 @@
 if status is-interactive
-    # Commands to run in interactive sessions can go here
+    if not set -q FASTFETCH_SHOWN
+        set -gx FASTFETCH_SHOWN 1
+        fastfetch
+    end
 end
 
-fastfetch
 
 set -U fish_greeting
 
 export PATH="$PATH:/home/oasis/.local/bin"
 export PATH="$PATH:/home/oasis/.config/waybar/scripts"
 
-oh-my-posh init fish --config ~/.oh-my-posh/themes/amro.omp.json | source
+oh-my-posh init fish --config ~/.oh-my-posh/themes/tokyonight_storm.omp.json | source
 
 alias n="nvim"
 alias ll="ls -la"
@@ -22,3 +24,10 @@ if not string match -q -- "$PNPM_HOME/bin" $PATH
   set -gx PATH "$PNPM_HOME/bin" $PATH
 end
 # pnpm end
+
+# opencode
+fish_add_path /home/oasis/.opencode/bin
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
